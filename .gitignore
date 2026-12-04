@@ -1,8 +1,5 @@
-# Generated directories:
-.nyc_output/
-coverage/
+target/
 dist/
-node_modules/
+*.wox
 .idea/
 .DS_Store
-Wox.Plugin.DeepL.wox

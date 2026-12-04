@@ -6,9 +6,9 @@
   "Name": "i18n:plugin_name",
   "Description": "i18n:plugin_description",
   "Author": "Wox-launcher",
-  "Version": "0.1.0",
-  "MinWoxVersion": "2.0.0",
-  "Runtime": "Nodejs",
+  "Version": "1.0.0",
+  "MinWoxVersion": "2.5.2",
+  "Runtime": "WASM",
   "Website": "https://github.com/Wox-launcher/Wox.Plugin.DeepL",
   "I18n": {
     "en_US": {
@@ -64,7 +64,19 @@
       "log_setting_changed": "{key} 已更新"
     }
   },
-  "Entry": "index.js",
+  "Entry": "wox_plugin_deepl.wasm",
+  "Lifecycle": {
+    "Mode": "on_demand"
+  },
+  "Permissions": {
+    "Network": [
+      "api-free.deepl.com",
+      "api.deepl.com"
+    ],
+    "Capabilities": [
+      "clipboard"
+    ]
+  },
   "Icon": "relative:images/app.png",
   "SupportedOS": [
     "windows",
