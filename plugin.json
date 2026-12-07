@@ -74,7 +74,7 @@
       "api.deepl.com"
     ],
     "Capabilities": [
-      "clipboard"
+      "clipboard_write"
     ]
   },
   "Icon": "relative:images/app.png",
