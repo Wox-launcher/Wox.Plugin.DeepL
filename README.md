@@ -20,7 +20,7 @@ Bind a global silent Query Hotkey to `deepl show {wox:selected_text}` to transla
 - **Pin & reuse in place**: Click the pin icon to keep the popup open across focus changes. Triggering `deepl show` again while pinned reuses the same window in place — preserving its position, pin state, and original-text toggle.
 - **Tooltips & comparison**: Every icon button shows a clear tooltip with its shortcut hint. Switch target languages on the fly or expand the original text for side-by-side comparison.
 
-![](assets/popup.webp)
+![](assets/popup.gif)
 
 ### One-Key In-Place Replace (`deepl replace`)
 
