@@ -6,7 +6,7 @@
   "Name": "i18n:plugin_name",
   "Description": "i18n:plugin_description",
   "Author": "Wox-launcher",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "MinWoxVersion": "2.5.2",
   "Runtime": "WASM",
   "Website": "https://github.com/Wox-launcher/Wox.Plugin.DeepL",
@@ -16,57 +16,239 @@
       "plugin_description": "DeepL translation plugin for Wox",
       "setting_api_key_label": "DeepL API Key",
       "setting_api_key_tooltip": "Get your API key: [DeepL API Key Guide](https://support.deepl.com/hc/en-us/articles/360020695820-API-Key-for-DeepL-s-API)",
-      "setting_language_a_label": "Language A",
-      "setting_language_b_label": "Language B",
-      "setting_language_a_tooltip": "First language in the translation pair. The plugin only translates between Language A and Language B.",
-      "setting_language_b_tooltip": "Second language in the translation pair. If input is Language A it translates to B, and if input is Language B it translates to A.",
+      "setting_native_language_label": "Native language",
+      "setting_native_language_tooltip": "Any other language translates into your native language by default.",
+      "setting_foreign_language_label": "Preferred foreign language",
+      "setting_foreign_language_tooltip": "When input is already in your native language, it translates into this foreign language.",
+      "setting_formality_label": "Formality",
+      "setting_formality_tooltip": "Tone of the translation for languages that support formality (ignored automatically for other languages).",
+      "setting_selection_default_action_label": "Selection default action",
+      "setting_selection_default_action_tooltip": "Default Enter action when translating selected text from Wox Selection Query.",
+      "selection_action_show": "Translate & show in popup",
+      "selection_action_replace": "Translate & replace selection",
+      "selection_action_inline": "Translate in Wox",
+      "formality_default": "Default",
+      "formality_prefer_more": "Prefer more formal",
+      "formality_prefer_less": "Prefer less formal",
+      "formality_more": "More formal",
+      "formality_less": "Less formal",
+      "command_show_desc": "Translate selected text and show in a cursor popup",
+      "command_replace_desc": "Translate selected text and replace it in place",
+      "query_hint_text": "Text to translate",
       "result_title_translate": "DeepL Translate",
+      "result_title_home": "DeepL",
+      "result_title_show": "DeepL: Translate & Show",
+      "result_title_replace": "DeepL: Translate & Replace",
       "action_translate": "Translate",
+      "action_retranslate": "Retranslate",
       "action_translate_with_target": "Translate with target...",
+      "action_show_popup": "Show in popup",
+      "action_replace_selection": "Replace selection",
+      "action_paste": "Paste to active window",
       "action_copy": "Copy",
+      "action_copy_source": "Copy original",
+      "action_refresh_usage": "Refresh API usage",
+      "action_retry": "Retry",
+      "action_pin": "Pin",
+      "action_unpin": "Unpin",
+      "action_show_original": "Show original",
+      "action_hide_original": "Hide original",
+      "action_close": "Close",
+      "action_setup_show_hotkey": "Set up popup hotkey",
+      "action_setup_replace_hotkey": "Set up replace hotkey",
+      "action_edit_hotkey": "Edit",
+      "action_fix_hotkey": "Fix",
+      "hotkey_name_show": "DeepL Popup Translate",
+      "hotkey_name_replace": "DeepL Replace Translate",
+      "onboarding_title": "One-key translation shortcuts",
+      "onboarding_type_hint": "Type to translate, or >ja hello for a specific language",
+      "onboarding_show_title": "Translate & Show",
+      "onboarding_show_desc": "Show a floating translation popup right beside your cursor without opening Wox.",
+      "onboarding_replace_title": "Translate & Replace",
+      "onboarding_replace_desc": "Translate selected text and paste the result back in place automatically.",
+      "onboarding_status_unconfigured": "Not configured",
+      "onboarding_status_configured": "✓ {hotkey}",
+      "onboarding_status_disabled": "Disabled ({hotkey})",
+      "onboarding_status_not_silent": "Silent mode off ({hotkey})",
+      "onboarding_btn_setup": "Set up hotkey",
+      "refinement_target_title": "Target",
+      "refinement_target_auto": "Auto ({native} / {foreign})",
       "form_target_language_label": "Target language",
-      "translate_between": "{languageA} <-> {languageB}",
       "msg_api_key_not_set": "DeepL API key not set",
       "msg_set_api_key_in_settings": "Please set the DeepL API key in the settings",
-      "msg_invalid_language_pair": "Invalid settings: {languageA} and {languageB} are the same language family.",
       "msg_translating": "Translating...",
-      "msg_only_pair_supported": "Detected source language \"{detectedSourceLang}\". Only {languageA} <-> {languageB} is supported.",
+      "msg_ready_to_translate": "Press Enter to translate",
+      "msg_retry_hint": "Press Enter to retry",
+      "msg_empty_selection": "No selected text detected.",
+      "msg_copied": "Copied to clipboard.",
+      "msg_paste_fallback_copied": "Auto-paste unavailable. Translation copied to clipboard.",
       "msg_translation_failed": "Translation failed: {errorMessage}",
-      "log_set_api_key_in_settings": "Please set the DeepL API key in the settings",
-      "log_api_key_cleared": "DeepL API key cleared",
-      "log_api_key_changed": "DeepL API key changed",
-      "log_setting_changed": "{key} changed"
+      "label_original": "Original",
+      "label_auto": "Auto",
+      "label_chars": "{count} chars",
+      "label_usage": "Monthly quota",
+      "label_usage_detail": "{used} / {limit} chars ({percent}%)",
+      "label_usage_loading": "Checking API usage...",
+      "tooltip_usage_indicator": "Monthly DeepL usage indicator",
+      "tooltip_usage_indicator_click": "Monthly DeepL usage indicator (click to refresh)",
+      "tooltip_usage_detail": "Monthly usage: {used} / {limit} chars ({percent}%)",
+      "tooltip_usage_detail_reset": "Monthly usage: {used} / {limit} chars ({percent}%) · {reset}",
+      "tooltip_usage_error": "Monthly usage indicator · Failed to load: {error}",
+      "usage_reset_days": "Resets in {days} days",
+      "usage_reset_one_day": "Resets in 1 day",
+      "usage_reset_lt_day": "Resets in <1 day",
+      "usage_reset_soon": "Resets soon",
+      "demo_show_source": "Hello world",
+      "demo_show_translated": "你好，世界",
+      "demo_replace_source": "你好，明天见",
+      "demo_replace_translated": "Hi, see you tomorrow",
+      "demo_translating": "Translating...",
+      "tool_translate_description": "Translate text using the DeepL API. Uses your native/preferred foreign language when target_lang is omitted.",
+      "tool_usage_description": "Fetch current DeepL API character usage and monthly limit.",
+      "log_set_api_key_in_settings": "Please set the DeepL API key in the settings"
     },
     "zh_CN": {
       "plugin_name": "DeepL 翻译",
       "plugin_description": "DeepL翻译插件",
       "setting_api_key_label": "DeepL API Key",
       "setting_api_key_tooltip": "获取 API Key：[DeepL API Key 指南](https://support.deepl.com/hc/en-us/articles/360020695820-API-Key-for-DeepL-s-API)",
-      "setting_language_a_label": "语言 A",
-      "setting_language_b_label": "语言 B",
-      "setting_language_a_tooltip": "翻译语言对中的第一个语言。插件只支持在语言 A 和语言 B 之间互译。",
-      "setting_language_b_tooltip": "翻译语言对中的第二个语言。输入是语言 A 时翻译到 B，输入是语言 B 时翻译到 A。",
+      "setting_native_language_label": "母语",
+      "setting_native_language_tooltip": "任何非母语的文本都会默认翻译为你的母语。",
+      "setting_foreign_language_label": "首选外语",
+      "setting_foreign_language_tooltip": "当输入文本已是你的母语时，将默认翻译为该外语。",
+      "setting_formality_label": "语气风格",
+      "setting_formality_tooltip": "仅对支持正式/非正式语气的目标语言生效，其他语言会自动忽略。",
+      "setting_selection_default_action_label": "选区查询默认动作",
+      "setting_selection_default_action_tooltip": "通过 Wox 选区查询（Selection Query）呼出时按回车执行的默认操作。",
+      "selection_action_show": "翻译并浮窗显示",
+      "selection_action_replace": "翻译并原地替换",
+      "selection_action_inline": "在 Wox 内翻译",
+      "formality_default": "默认",
+      "formality_prefer_more": "偏正式",
+      "formality_prefer_less": "偏口语",
+      "formality_more": "更正式",
+      "formality_less": "更口语",
+      "command_show_desc": "翻译选中文字并在鼠标旁浮窗显示",
+      "command_replace_desc": "翻译选中文字并原地替换",
+      "query_hint_text": "要翻译的文本",
       "result_title_translate": "DeepL 翻译",
+      "result_title_home": "DeepL",
+      "result_title_show": "DeepL：翻译并显示",
+      "result_title_replace": "DeepL：翻译并原地替换",
       "action_translate": "翻译",
+      "action_retranslate": "重新翻译",
       "action_translate_with_target": "指定目标语言翻译...",
+      "action_show_popup": "浮窗显示",
+      "action_replace_selection": "原地替换",
+      "action_paste": "粘贴到原窗口",
       "action_copy": "复制",
+      "action_copy_source": "复制原文",
+      "action_refresh_usage": "刷新 API 用量",
+      "action_retry": "重试",
+      "action_pin": "固定",
+      "action_unpin": "取消固定",
+      "action_show_original": "展开原文",
+      "action_hide_original": "收起原文",
+      "action_close": "关闭",
+      "action_setup_show_hotkey": "配置浮窗翻译快捷键",
+      "action_setup_replace_hotkey": "配置原地替换快捷键",
+      "action_edit_hotkey": "修改",
+      "action_fix_hotkey": "去修正",
+      "hotkey_name_show": "DeepL 浮窗翻译",
+      "hotkey_name_replace": "DeepL 原地替换",
+      "onboarding_title": "一键选区翻译快捷方式",
+      "onboarding_type_hint": "输入文字按回车翻译，或用 >ja hello 指定目标语言",
+      "onboarding_show_title": "一键浮窗翻译",
+      "onboarding_show_desc": "选中文字后无需打开 Wox，直接在鼠标旁弹出翻译浮窗。",
+      "onboarding_replace_title": "一键原地替换",
+      "onboarding_replace_desc": "选中文字后自动翻译，并将译文直接粘贴替换原文。",
+      "onboarding_status_unconfigured": "尚未配置",
+      "onboarding_status_configured": "✓ {hotkey}",
+      "onboarding_status_disabled": "已禁用（{hotkey}）",
+      "onboarding_status_not_silent": "未开启静默执行（{hotkey}）",
+      "onboarding_btn_setup": "一键配置快捷键",
+      "refinement_target_title": "目标语言",
+      "refinement_target_auto": "自动 ({native} / {foreign})",
       "form_target_language_label": "目标语言",
-      "translate_between": "{languageA} <-> {languageB}",
       "msg_api_key_not_set": "未设置 DeepL API Key",
       "msg_set_api_key_in_settings": "请在设置中配置 DeepL API Key",
-      "msg_invalid_language_pair": "设置无效：{languageA} 和 {languageB} 属于同一语言。",
       "msg_translating": "翻译中...",
-      "msg_only_pair_supported": "检测到源语言为 \"{detectedSourceLang}\"。仅支持 {languageA} <-> {languageB} 互译。",
+      "msg_ready_to_translate": "按回车开始翻译",
+      "msg_retry_hint": "按回车重试",
+      "msg_empty_selection": "未检测到选中文本。",
+      "msg_copied": "已复制到剪贴板。",
+      "msg_paste_fallback_copied": "无法自动粘贴，译文已复制到剪贴板。",
       "msg_translation_failed": "翻译失败：{errorMessage}",
-      "log_set_api_key_in_settings": "请在设置中配置 DeepL API Key",
-      "log_api_key_cleared": "DeepL API Key 已清空",
-      "log_api_key_changed": "DeepL API Key 已更新",
-      "log_setting_changed": "{key} 已更新"
+      "label_original": "原文",
+      "label_auto": "自动",
+      "label_chars": "{count} 字符",
+      "label_usage": "月度用量",
+      "label_usage_detail": "{used} / {limit} 字符 ({percent}%)",
+      "label_usage_loading": "正在查询 API 用量...",
+      "tooltip_usage_indicator": "DeepL 月度用量指示器",
+      "tooltip_usage_indicator_click": "DeepL 月度用量指示器（点击刷新）",
+      "tooltip_usage_detail": "月度用量：{used} / {limit} 字符 ({percent}%)",
+      "tooltip_usage_detail_reset": "月度用量：{used} / {limit} 字符 ({percent}%) · {reset}",
+      "tooltip_usage_error": "月度用量指示器 · 获取失败：{error}",
+      "usage_reset_days": "还有 {days} 天重置",
+      "usage_reset_one_day": "还有 1 天重置",
+      "usage_reset_lt_day": "不到 1 天后重置",
+      "usage_reset_soon": "即将重置",
+      "demo_show_source": "Hello world",
+      "demo_show_translated": "你好，世界",
+      "demo_replace_source": "你好，明天见",
+      "demo_replace_translated": "Hi, see you tomorrow",
+      "demo_translating": "翻译中...",
+      "tool_translate_description": "使用 DeepL API 翻译文本；未指定 target_lang 时使用母语与首选外语自动互译。",
+      "tool_usage_description": "查询当前 DeepL API 字符使用量与月度额度。",
+      "log_set_api_key_in_settings": "请在设置中配置 DeepL API Key"
     }
   },
+  "Commands": [
+    {
+      "Command": "show",
+      "Aliases": [
+        "s",
+        "pop"
+      ],
+      "Description": "i18n:command_show_desc",
+      "DebounceMs": 0,
+      "QueryHint": {
+        "Elements": [
+          {
+            "Id": "text",
+            "Kind": "argument",
+            "Placeholder": "i18n:query_hint_text",
+            "Required": true
+          }
+        ]
+      }
+    },
+    {
+      "Command": "replace",
+      "Aliases": [
+        "r"
+      ],
+      "Description": "i18n:command_replace_desc",
+      "DebounceMs": 0,
+      "QueryHint": {
+        "Elements": [
+          {
+            "Id": "text",
+            "Kind": "argument",
+            "Placeholder": "i18n:query_hint_text",
+            "Required": true
+          }
+        ]
+      }
+    }
+  ],
   "Entry": "wox_plugin_deepl.wasm",
   "Lifecycle": {
-    "Mode": "on_demand"
+    "Mode": "scheduled",
+    "Reason": "Refresh DeepL monthly API usage quota in the background",
+    "IntervalSeconds": 1800,
+    "Handler": "refresh_usage"
   },
   "Permissions": {
     "Network": [
@@ -74,7 +256,8 @@
       "api.deepl.com"
     ],
     "Capabilities": [
-      "clipboard_write"
+      "clipboard_write",
+      "window"
     ]
   },
   "Icon": "relative:images/app.png",
@@ -88,13 +271,126 @@
       "Name": "querySelection"
     }
   ],
+  "QueryRequirements": {
+    "AnyQuery": [
+      {
+        "SettingKey": "key",
+        "Validators": [
+          {
+            "Type": "not_empty",
+            "Value": {}
+          }
+        ],
+        "Message": "i18n:msg_set_api_key_in_settings"
+      }
+    ]
+  },
+  "PluginTools": [
+    {
+      "Name": "translate",
+      "Handler": "translate",
+      "Description": "i18n:tool_translate_description",
+      "InputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_lang": {
+            "type": "string"
+          },
+          "source_lang": {
+            "type": "string"
+          },
+          "formality": {
+            "type": "string",
+            "enum": [
+              "default",
+              "more",
+              "less",
+              "prefer_more",
+              "prefer_less"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "detected_source_lang": {
+            "type": "string"
+          },
+          "target_lang": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "detected_source_lang",
+          "target_lang"
+        ]
+      },
+      "Annotations": {
+        "ReadOnly": true,
+        "Destructive": false,
+        "Idempotent": true,
+        "RequiresUI": false
+      }
+    },
+    {
+      "Name": "get_usage",
+      "Handler": "get_usage",
+      "Description": "i18n:tool_usage_description",
+      "InputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {
+          "character_count": {
+            "type": "integer"
+          },
+          "character_limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "character_count",
+          "character_limit"
+        ]
+      },
+      "Annotations": {
+        "ReadOnly": true,
+        "Destructive": false,
+        "Idempotent": true,
+        "RequiresUI": false
+      }
+    }
+  ],
   "SettingDefinitions": [
     {
-      "Type": "textbox",
+      "Type": "password",
+      "IsPlatformSpecific": false,
       "Value": {
         "Key": "key",
         "Label": "i18n:setting_api_key_label",
         "Tooltip": "i18n:setting_api_key_tooltip",
+        "Validators": [
+          {
+            "Type": "not_empty",
+            "Value": {}
+          }
+        ],
         "Style": {
           "Width": 500
         }
@@ -102,271 +398,119 @@
     },
     {
       "Type": "select",
+      "IsPlatformSpecific": false,
       "Value": {
-        "Key": "languageA",
-        "Label": "i18n:setting_language_a_label",
-        "Tooltip": "i18n:setting_language_a_tooltip",
-        "DefaultValue": "en-US",
+        "Key": "nativeLanguage",
+        "Label": "i18n:setting_native_language_label",
+        "Tooltip": "i18n:setting_native_language_tooltip",
+        "DefaultValue": "zh",
         "Options": [
-          {
-            "Label": "Bulgarian (bg)",
-            "Value": "bg"
-          },
-          {
-            "Label": "Czech (cs)",
-            "Value": "cs"
-          },
-          {
-            "Label": "Danish (da)",
-            "Value": "da"
-          },
-          {
-            "Label": "German (de)",
-            "Value": "de"
-          },
-          {
-            "Label": "Greek (el)",
-            "Value": "el"
-          },
-          {
-            "Label": "Spanish (es)",
-            "Value": "es"
-          },
-          {
-            "Label": "Estonian (et)",
-            "Value": "et"
-          },
-          {
-            "Label": "Finnish (fi)",
-            "Value": "fi"
-          },
-          {
-            "Label": "French (fr)",
-            "Value": "fr"
-          },
-          {
-            "Label": "Hungarian (hu)",
-            "Value": "hu"
-          },
-          {
-            "Label": "Indonesian (id)",
-            "Value": "id"
-          },
-          {
-            "Label": "Italian (it)",
-            "Value": "it"
-          },
-          {
-            "Label": "Japanese (ja)",
-            "Value": "ja"
-          },
-          {
-            "Label": "Korean (ko)",
-            "Value": "ko"
-          },
-          {
-            "Label": "Lithuanian (lt)",
-            "Value": "lt"
-          },
-          {
-            "Label": "Latvian (lv)",
-            "Value": "lv"
-          },
-          {
-            "Label": "Norwegian Bokmal (nb)",
-            "Value": "nb"
-          },
-          {
-            "Label": "Dutch (nl)",
-            "Value": "nl"
-          },
-          {
-            "Label": "Polish (pl)",
-            "Value": "pl"
-          },
-          {
-            "Label": "Romanian (ro)",
-            "Value": "ro"
-          },
-          {
-            "Label": "Russian (ru)",
-            "Value": "ru"
-          },
-          {
-            "Label": "Slovak (sk)",
-            "Value": "sk"
-          },
-          {
-            "Label": "Slovenian (sl)",
-            "Value": "sl"
-          },
-          {
-            "Label": "Swedish (sv)",
-            "Value": "sv"
-          },
-          {
-            "Label": "Turkish (tr)",
-            "Value": "tr"
-          },
-          {
-            "Label": "Ukrainian (uk)",
-            "Value": "uk"
-          },
-          {
-            "Label": "Chinese (zh)",
-            "Value": "zh"
-          },
-          {
-            "Label": "English (UK) (en-GB)",
-            "Value": "en-GB"
-          },
-          {
-            "Label": "English (US) (en-US)",
-            "Value": "en-US"
-          },
-          {
-            "Label": "Portuguese (Brazil) (pt-BR)",
-            "Value": "pt-BR"
-          },
-          {
-            "Label": "Portuguese (Portugal) (pt-PT)",
-            "Value": "pt-PT"
-          }
+          { "Label": "Bulgarian (bg)", "Value": "bg" },
+          { "Label": "Czech (cs)", "Value": "cs" },
+          { "Label": "Danish (da)", "Value": "da" },
+          { "Label": "German (de)", "Value": "de" },
+          { "Label": "Greek (el)", "Value": "el" },
+          { "Label": "Spanish (es)", "Value": "es" },
+          { "Label": "Estonian (et)", "Value": "et" },
+          { "Label": "Finnish (fi)", "Value": "fi" },
+          { "Label": "French (fr)", "Value": "fr" },
+          { "Label": "Hungarian (hu)", "Value": "hu" },
+          { "Label": "Indonesian (id)", "Value": "id" },
+          { "Label": "Italian (it)", "Value": "it" },
+          { "Label": "Japanese (ja)", "Value": "ja" },
+          { "Label": "Korean (ko)", "Value": "ko" },
+          { "Label": "Lithuanian (lt)", "Value": "lt" },
+          { "Label": "Latvian (lv)", "Value": "lv" },
+          { "Label": "Norwegian Bokmal (nb)", "Value": "nb" },
+          { "Label": "Dutch (nl)", "Value": "nl" },
+          { "Label": "Polish (pl)", "Value": "pl" },
+          { "Label": "Romanian (ro)", "Value": "ro" },
+          { "Label": "Russian (ru)", "Value": "ru" },
+          { "Label": "Slovak (sk)", "Value": "sk" },
+          { "Label": "Slovenian (sl)", "Value": "sl" },
+          { "Label": "Swedish (sv)", "Value": "sv" },
+          { "Label": "Turkish (tr)", "Value": "tr" },
+          { "Label": "Ukrainian (uk)", "Value": "uk" },
+          { "Label": "Chinese (zh)", "Value": "zh" },
+          { "Label": "English (UK) (en-GB)", "Value": "en-GB" },
+          { "Label": "English (US) (en-US)", "Value": "en-US" },
+          { "Label": "Portuguese (Brazil) (pt-BR)", "Value": "pt-BR" },
+          { "Label": "Portuguese (Portugal) (pt-PT)", "Value": "pt-PT" }
         ]
       }
     },
     {
       "Type": "select",
+      "IsPlatformSpecific": false,
       "Value": {
-        "Key": "languageB",
-        "Label": "i18n:setting_language_b_label",
-        "Tooltip": "i18n:setting_language_b_tooltip",
-        "DefaultValue": "zh",
+        "Key": "foreignLanguage",
+        "Label": "i18n:setting_foreign_language_label",
+        "Tooltip": "i18n:setting_foreign_language_tooltip",
+        "DefaultValue": "en-US",
         "Options": [
-          {
-            "Label": "Bulgarian (bg)",
-            "Value": "bg"
-          },
-          {
-            "Label": "Czech (cs)",
-            "Value": "cs"
-          },
-          {
-            "Label": "Danish (da)",
-            "Value": "da"
-          },
-          {
-            "Label": "German (de)",
-            "Value": "de"
-          },
-          {
-            "Label": "Greek (el)",
-            "Value": "el"
-          },
-          {
-            "Label": "Spanish (es)",
-            "Value": "es"
-          },
-          {
-            "Label": "Estonian (et)",
-            "Value": "et"
-          },
-          {
-            "Label": "Finnish (fi)",
-            "Value": "fi"
-          },
-          {
-            "Label": "French (fr)",
-            "Value": "fr"
-          },
-          {
-            "Label": "Hungarian (hu)",
-            "Value": "hu"
-          },
-          {
-            "Label": "Indonesian (id)",
-            "Value": "id"
-          },
-          {
-            "Label": "Italian (it)",
-            "Value": "it"
-          },
-          {
-            "Label": "Japanese (ja)",
-            "Value": "ja"
-          },
-          {
-            "Label": "Korean (ko)",
-            "Value": "ko"
-          },
-          {
-            "Label": "Lithuanian (lt)",
-            "Value": "lt"
-          },
-          {
-            "Label": "Latvian (lv)",
-            "Value": "lv"
-          },
-          {
-            "Label": "Norwegian Bokmal (nb)",
-            "Value": "nb"
-          },
-          {
-            "Label": "Dutch (nl)",
-            "Value": "nl"
-          },
-          {
-            "Label": "Polish (pl)",
-            "Value": "pl"
-          },
-          {
-            "Label": "Romanian (ro)",
-            "Value": "ro"
-          },
-          {
-            "Label": "Russian (ru)",
-            "Value": "ru"
-          },
-          {
-            "Label": "Slovak (sk)",
-            "Value": "sk"
-          },
-          {
-            "Label": "Slovenian (sl)",
-            "Value": "sl"
-          },
-          {
-            "Label": "Swedish (sv)",
-            "Value": "sv"
-          },
-          {
-            "Label": "Turkish (tr)",
-            "Value": "tr"
-          },
-          {
-            "Label": "Ukrainian (uk)",
-            "Value": "uk"
-          },
-          {
-            "Label": "Chinese (zh)",
-            "Value": "zh"
-          },
-          {
-            "Label": "English (UK) (en-GB)",
-            "Value": "en-GB"
-          },
-          {
-            "Label": "English (US) (en-US)",
-            "Value": "en-US"
-          },
-          {
-            "Label": "Portuguese (Brazil) (pt-BR)",
-            "Value": "pt-BR"
-          },
-          {
-            "Label": "Portuguese (Portugal) (pt-PT)",
-            "Value": "pt-PT"
-          }
+          { "Label": "Bulgarian (bg)", "Value": "bg" },
+          { "Label": "Czech (cs)", "Value": "cs" },
+          { "Label": "Danish (da)", "Value": "da" },
+          { "Label": "German (de)", "Value": "de" },
+          { "Label": "Greek (el)", "Value": "el" },
+          { "Label": "Spanish (es)", "Value": "es" },
+          { "Label": "Estonian (et)", "Value": "et" },
+          { "Label": "Finnish (fi)", "Value": "fi" },
+          { "Label": "French (fr)", "Value": "fr" },
+          { "Label": "Hungarian (hu)", "Value": "hu" },
+          { "Label": "Indonesian (id)", "Value": "id" },
+          { "Label": "Italian (it)", "Value": "it" },
+          { "Label": "Japanese (ja)", "Value": "ja" },
+          { "Label": "Korean (ko)", "Value": "ko" },
+          { "Label": "Lithuanian (lt)", "Value": "lt" },
+          { "Label": "Latvian (lv)", "Value": "lv" },
+          { "Label": "Norwegian Bokmal (nb)", "Value": "nb" },
+          { "Label": "Dutch (nl)", "Value": "nl" },
+          { "Label": "Polish (pl)", "Value": "pl" },
+          { "Label": "Romanian (ro)", "Value": "ro" },
+          { "Label": "Russian (ru)", "Value": "ru" },
+          { "Label": "Slovak (sk)", "Value": "sk" },
+          { "Label": "Slovenian (sl)", "Value": "sl" },
+          { "Label": "Swedish (sv)", "Value": "sv" },
+          { "Label": "Turkish (tr)", "Value": "tr" },
+          { "Label": "Ukrainian (uk)", "Value": "uk" },
+          { "Label": "Chinese (zh)", "Value": "zh" },
+          { "Label": "English (UK) (en-GB)", "Value": "en-GB" },
+          { "Label": "English (US) (en-US)", "Value": "en-US" },
+          { "Label": "Portuguese (Brazil) (pt-BR)", "Value": "pt-BR" },
+          { "Label": "Portuguese (Portugal) (pt-PT)", "Value": "pt-PT" }
+        ]
+      }
+    },
+    {
+      "Type": "select",
+      "IsPlatformSpecific": false,
+      "Value": {
+        "Key": "formality",
+        "Label": "i18n:setting_formality_label",
+        "Tooltip": "i18n:setting_formality_tooltip",
+        "DefaultValue": "default",
+        "Options": [
+          { "Label": "i18n:formality_default", "Value": "default" },
+          { "Label": "i18n:formality_prefer_more", "Value": "prefer_more" },
+          { "Label": "i18n:formality_prefer_less", "Value": "prefer_less" },
+          { "Label": "i18n:formality_more", "Value": "more" },
+          { "Label": "i18n:formality_less", "Value": "less" }
+        ]
+      }
+    },
+    {
+      "Type": "select",
+      "IsPlatformSpecific": false,
+      "Value": {
+        "Key": "selectionDefaultAction",
+        "Label": "i18n:setting_selection_default_action_label",
+        "Tooltip": "i18n:setting_selection_default_action_tooltip",
+        "DefaultValue": "show",
+        "Options": [
+          { "Label": "i18n:selection_action_show", "Value": "show" },
+          { "Label": "i18n:selection_action_replace", "Value": "replace" },
+          { "Label": "i18n:selection_action_inline", "Value": "inline" }
         ]
       }
     }
