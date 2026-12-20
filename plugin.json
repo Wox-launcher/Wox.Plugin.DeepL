@@ -7,7 +7,7 @@
   "Description": "i18n:plugin_description",
   "Author": "Wox-launcher",
   "Version": "1.1.0",
-  "MinWoxVersion": "2.5.2",
+  "MinWoxVersion": "2.5.4",
   "Runtime": "WASM",
   "Website": "https://github.com/Wox-launcher/Wox.Plugin.DeepL",
   "I18n": {
