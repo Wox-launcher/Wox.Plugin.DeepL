@@ -10,7 +10,7 @@ pub const FREE_ENDPOINT: &str = "https://api-free.deepl.com/v2/translate";
 pub const PRO_ENDPOINT: &str = "https://api.deepl.com/v2/translate";
 pub const FREE_USAGE_ENDPOINT: &str = "https://api-free.deepl.com/v2/usage";
 pub const PRO_USAGE_ENDPOINT: &str = "https://api.deepl.com/v2/usage";
-pub const USER_AGENT: &str = "Wox.Plugin.DeepL/1.1.0";
+pub const USER_AGENT: &str = concat!("Wox.Plugin.DeepL/", env!("CARGO_PKG_VERSION"));
 pub const REQUEST_TIMEOUT_MS: i32 = 15000;
 /// Minimum similarity difference needed to trust a direction guess for short, ambiguous text.
 const SIMILARITY_GAP: f64 = 0.12;

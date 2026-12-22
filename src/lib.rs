@@ -1681,8 +1681,27 @@ mod tests {
             (Some("de".to_string()), "good morning".to_string())
         );
         assert_eq!(
+            parse_inline_target("to:fr bonjour"),
+            (Some("fr".to_string()), "bonjour".to_string())
+        );
+        assert_eq!(
+            parse_inline_target("TO:ja hello"),
+            (Some("ja".to_string()), "hello".to_string())
+        );
+        assert_eq!(
             parse_inline_target("hello world"),
             (None, "hello world".to_string())
+        );
+        assert_eq!(
+            parse_inline_target("(也许这里我们可以优化一些,因为这点并不容易发现)"),
+            (
+                None,
+                "(也许这里我们可以优化一些,因为这点并不容易发现)".to_string()
+            )
+        );
+        assert_eq!(
+            parse_inline_target("ab中文测试"),
+            (None, "ab中文测试".to_string())
         );
     }
 

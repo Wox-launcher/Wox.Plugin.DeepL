@@ -253,7 +253,10 @@ pub fn parse_inline_target(raw: &str) -> (Option<String>, String) {
         rest
     } else if let Some(rest) = trimmed.strip_prefix('>') {
         rest
-    } else if trimmed.len() >= 3 && trimmed[..3].eq_ignore_ascii_case("to:") {
+    } else if trimmed
+        .get(..3)
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case("to:"))
+    {
         &trimmed[3..]
     } else {
         return (None, raw.to_string());
