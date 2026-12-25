@@ -1840,8 +1840,34 @@ mod tests {
         };
         let collapsed = estimate_popup_height(&status, "你好世界", false);
         let expanded = estimate_popup_height(&status, "你好世界", true);
-        assert!(expanded > collapsed);
+        assert!(expanded - collapsed >= 91.0);
         assert!(collapsed >= 156.0 && expanded <= 460.0);
+    }
+
+    #[test]
+    fn popup_height_accounts_for_chrome_and_wrapped_lines() {
+        let two_line_status = TranslationStatus::Translated {
+            translated_text: "因无人响应，此问题已关闭。如需进行修改，请重新提交 PR。".into(),
+            detected_source: "EN".into(),
+            target_lang: "zh".into(),
+        };
+        let two_line_height = estimate_popup_height(&two_line_status, "sample", false);
+        assert!(
+            two_line_height >= 170.0,
+            "expected >= 170.0 for 2-line CJK popup, got {two_line_height}"
+        );
+        assert_eq!(two_line_height, 178.0);
+
+        let three_line_status = TranslationStatus::Translated {
+            translated_text: "第一行文本内容较长\n第二行文本内容较长\n第三行文本内容较长".into(),
+            detected_source: "EN".into(),
+            target_lang: "zh".into(),
+        };
+        let three_line_height = estimate_popup_height(&three_line_status, "sample", false);
+        assert!(
+            three_line_height > two_line_height && three_line_height >= 194.0,
+            "expected 3-line height > 2-line and >= 194.0, got {three_line_height}"
+        );
     }
 
     #[test]

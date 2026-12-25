@@ -16,10 +16,20 @@ const POPUP_WIDTH: f64 = 420.0;
 const POPUP_OFFSET_X: f64 = 18.0;
 const POPUP_OFFSET_Y: f64 = 18.0;
 const POPUP_LOADING_HEIGHT: f64 = 124.0;
-const POPUP_ERROR_HEIGHT: f64 = 150.0;
+const POPUP_ERROR_HEIGHT: f64 = 168.0;
 const POPUP_MIN_HEIGHT: f64 = 156.0;
 const POPUP_MAX_BODY_HEIGHT: f64 = 340.0;
 const POPUP_MAX_TOTAL_HEIGHT: f64 = 460.0;
+// Actual translated popup chrome in `view.rs` is ~122px:
+// root padding ($space3 * 2 = 24) + 4 gaps ($space2 * 4 = 32) + header (32)
+// + 2 dividers (2) + footer (32). Keep an 8px buffer for font/rounding drift.
+const POPUP_TRANSLATED_CHROME_HEIGHT: f64 = 130.0;
+const POPUP_TRANSLATED_LINE_HEIGHT: f64 = 24.0;
+// Expanded original card adds ~71px on top of the source text lines:
+// 2 gaps (16) + divider (1) + card border (2) + card padding (16)
+// + original header row (32) + inner gap (4).
+const POPUP_ORIGINAL_CHROME_HEIGHT: f64 = 74.0;
+const POPUP_ORIGINAL_LINE_HEIGHT: f64 = 20.0;
 
 const PILL_WIDTH: f64 = 168.0;
 const PILL_HEIGHT: f64 = 40.0;
@@ -43,7 +53,7 @@ fn estimate_lines(text: &str, approx_chars_per_line: f64) -> usize {
     for raw_line in text.split('\n') {
         let visual_len: f64 = raw_line
             .chars()
-            .map(|c| if c.is_ascii() { 1.0 } else { 1.9 })
+            .map(|c| if c.is_ascii() { 1.0 } else { 1.8 })
             .sum();
         let wrapped = (visual_len / approx_chars_per_line).ceil() as usize;
         lines += wrapped.max(1);
@@ -62,12 +72,16 @@ pub fn estimate_popup_height(
         TranslationStatus::Translated {
             translated_text, ..
         } => {
-            let lines = estimate_lines(translated_text, 40.0);
-            let mut height = (104.0 + (lines as f64) * 24.0)
-                .clamp(POPUP_MIN_HEIGHT, POPUP_MAX_BODY_HEIGHT);
+            let lines = estimate_lines(translated_text, 38.0);
+            let mut height =
+                (POPUP_TRANSLATED_CHROME_HEIGHT + (lines as f64) * POPUP_TRANSLATED_LINE_HEIGHT)
+                    .clamp(POPUP_MIN_HEIGHT, POPUP_MAX_BODY_HEIGHT);
             if show_original {
-                let src_lines = estimate_lines(source_text, 46.0).min(4);
-                height = (height + 52.0 + (src_lines as f64) * 20.0).min(POPUP_MAX_TOTAL_HEIGHT);
+                let src_lines = estimate_lines(source_text, 44.0).min(4);
+                height = (height
+                    + POPUP_ORIGINAL_CHROME_HEIGHT
+                    + (src_lines as f64) * POPUP_ORIGINAL_LINE_HEIGHT)
+                    .min(POPUP_MAX_TOTAL_HEIGHT);
             }
             height
         }
