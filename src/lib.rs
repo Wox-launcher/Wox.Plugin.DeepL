@@ -67,7 +67,7 @@ fn clear_cached_usage(ctx: &Context, api: &WoxApi, state: &Arc<Mutex<PluginState
 const DEFAULT_NATIVE_LANGUAGE: &str = "zh";
 const DEFAULT_FOREIGN_LANGUAGE: &str = "en-US";
 const DEFAULT_FORMALITY: &str = "default";
-const DEFAULT_SELECTION_ACTION: &str = "show";
+const DEFAULT_SELECTION_ACTION: &str = "inline";
 const DEFAULT_TRIGGER_KEYWORD: &str = "deepl";
 
 const HOME_DOC_ID: &str = "deepl-home-view";
@@ -112,6 +112,14 @@ fn setting_or_default(value: String, default: &str) -> String {
         default.to_string()
     } else {
         trimmed.to_string()
+    }
+}
+
+fn normalize_selection_default_action(value: &str) -> &'static str {
+    match value.trim() {
+        "show" => "show",
+        "replace" => "replace",
+        _ => DEFAULT_SELECTION_ACTION,
     }
 }
 
@@ -995,7 +1003,7 @@ impl DeepLPlugin {
             });
         }
 
-        let default_mode = settings.selection_default_action.as_str();
+        let default_mode = normalize_selection_default_action(&settings.selection_default_action);
         let popup_mgr = self.state.lock().unwrap().popup.clone();
 
         let show_mgr = popup_mgr.clone();
@@ -1079,9 +1087,9 @@ impl DeepLPlugin {
             )]);
 
         let actions = match default_mode {
-            "replace" => vec![replace_action, show_action, inline_action, form_action],
-            "inline" => vec![inline_action, show_action, replace_action, form_action],
-            _ => vec![show_action, replace_action, inline_action, form_action],
+            "show" => vec![show_action, replace_action, inline_action, form_action],
+            "replace" => vec![replace_action, inline_action, show_action, form_action],
+            _ => vec![inline_action, show_action, replace_action, form_action],
         };
 
         let between = format!(
@@ -2037,5 +2045,29 @@ mod tests {
         let encoded = serde_json::to_string(&entry).unwrap();
         let decoded: CachedUsage = serde_json::from_str(&encoded).unwrap();
         assert_eq!(decoded, entry);
+    }
+
+    #[test]
+    fn selection_default_action_defaults_to_inline() {
+        assert_eq!(DEFAULT_SELECTION_ACTION, "inline");
+        assert_eq!(normalize_selection_default_action(""), "inline");
+        assert_eq!(normalize_selection_default_action("unknown"), "inline");
+        assert_eq!(normalize_selection_default_action("inline"), "inline");
+        assert_eq!(normalize_selection_default_action("show"), "show");
+        assert_eq!(normalize_selection_default_action("replace"), "replace");
+
+        let manifest: serde_json::Value =
+            serde_json::from_str(include_str!("../plugin.json")).unwrap();
+        let setting = manifest["SettingDefinitions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|def| def["Value"]["Key"] == "selectionDefaultAction")
+            .unwrap();
+        assert_eq!(setting["Value"]["DefaultValue"], "inline");
+        assert_eq!(
+            setting["Value"]["Options"][0]["Value"],
+            "inline"
+        );
     }
 }

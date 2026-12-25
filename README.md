@@ -62,7 +62,7 @@ A compact circular quota ring sits in the top-right corner of both the home and 
 
 ### Selection Query, Formality & Plugin Tools
 
-- **Selection Query**: Keeps Wox's standard split layout without auto-translating; configure **Selection default action** (`show`, `replace`, or `inline`).
+- **Selection Query**: Keeps Wox's standard split layout without auto-translating; defaults to translating inline in Wox and is configurable via **Selection default action** (`inline`, `show`, or `replace`).
 - **Formality & Free/Pro Routing**: Automatically routes `:fx` keys to `api-free.deepl.com` and Pro keys to `api.deepl.com`, with optional formality for supported target languages.
 - **Plugin Tools & Payloads**: Exposes `translate` and `get_usage` tools and publishes translated text payloads for cross-plugin workflows.
 

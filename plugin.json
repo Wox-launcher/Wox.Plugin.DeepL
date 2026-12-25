@@ -506,11 +506,11 @@
         "Key": "selectionDefaultAction",
         "Label": "i18n:setting_selection_default_action_label",
         "Tooltip": "i18n:setting_selection_default_action_tooltip",
-        "DefaultValue": "show",
+        "DefaultValue": "inline",
         "Options": [
+          { "Label": "i18n:selection_action_inline", "Value": "inline" },
           { "Label": "i18n:selection_action_show", "Value": "show" },
-          { "Label": "i18n:selection_action_replace", "Value": "replace" },
-          { "Label": "i18n:selection_action_inline", "Value": "inline" }
+          { "Label": "i18n:selection_action_replace", "Value": "replace" }
         ]
       }
     }
