@@ -626,7 +626,7 @@ fn build_translated_actions(
                 api.copy(a_ctx, CopyParams::text(orig_text.clone()));
             },
         )
-        .with_icon(icons::copy_icon());
+        .with_icon(icons::copy_original_icon());
 
     let re_state = state.clone();
     let retranslate_action = api
@@ -1072,6 +1072,7 @@ impl DeepLPlugin {
                 },
             )
             .with_prevent_hide(true)
+            .with_icon(icons::edit_icon())
             .with_form(vec![target_language_form(
                 &t(ctx, api, "form_target_language_label", &[]),
                 &settings.native_language,
@@ -1146,7 +1147,7 @@ impl DeepLPlugin {
                     prompt_hotkey(a_ctx, api, &kw_show, DeepLHotkeyKind::Show);
                 },
             )
-            .with_icon(icons::hotkey_icon())
+            .with_icon(icons::popup_icon())
             .with_default(true);
 
         let kw_replace = trigger_keyword.clone();
@@ -1158,7 +1159,7 @@ impl DeepLPlugin {
                     prompt_hotkey(a_ctx, api, &kw_replace, DeepLHotkeyKind::Replace);
                 },
             )
-            .with_icon(icons::hotkey_icon());
+            .with_icon(icons::paste_icon());
 
         let usage_state = self.state.clone();
         let usage_kw = trigger_keyword;
@@ -1323,6 +1324,7 @@ impl DeepLPlugin {
                 },
             )
             .with_prevent_hide(true)
+            .with_icon(icons::edit_icon())
             .with_form(vec![target_language_form(
                 &t(ctx, api, "form_target_language_label", &[]),
                 &settings.native_language,
@@ -1563,6 +1565,28 @@ mod tests {
             detected_source: detected.to_string(),
             target_lang: target.to_string(),
         }
+    }
+
+    #[test]
+    fn translation_actions_distinguish_the_original_from_the_translation() {
+        let ctx = Context::default();
+        let actions = build_translated_actions(
+            &ctx,
+            &WoxApi,
+            &Arc::new(Mutex::new(PluginState::default())),
+            load_settings(&ctx, &WoxApi),
+            "hello".into(),
+            "你好".into(),
+            "zh".into(),
+        );
+        let copy = actions.iter().find(|action| action.is_default).unwrap();
+        let original = actions
+            .iter()
+            .find(|action| action.name == "action_copy_source")
+            .unwrap();
+        assert_eq!(copy.icon.image_data, icons::ACTION_COPY_SVG);
+        assert_eq!(original.icon.image_data, icons::ACTION_COPY_ORIGINAL_SVG);
+        assert_ne!(copy.icon.image_data, original.icon.image_data);
     }
 
     #[test]
