@@ -260,7 +260,7 @@
       "window"
     ]
   },
-  "Icon": "relative:images/app.png",
+  "Icon": "relative:images/app.svg",
   "SupportedOS": [
     "windows",
     "linux",

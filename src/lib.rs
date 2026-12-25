@@ -880,7 +880,7 @@ impl DeepLPlugin {
         raw_text: &str,
         is_replace: bool,
     ) -> PluginResult<QueryResponse> {
-        let icon = WoxImage::relative_path("images/app.png");
+        let icon = WoxImage::relative_path("images/app.svg");
         let (inline_target, body_text) = parse_inline_target(raw_text);
         let text = body_text.trim().to_string();
         let popup_mgr = self.state.lock().unwrap().popup.clone();
@@ -966,7 +966,7 @@ impl DeepLPlugin {
             return Ok(QueryResponse::default());
         }
 
-        let icon = WoxImage::relative_path("images/app.png");
+        let icon = WoxImage::relative_path("images/app.svg");
         let refinement_target = query
             .refinements
             .get(REFINEMENT_TARGET_ID)
@@ -1112,7 +1112,7 @@ impl DeepLPlugin {
         settings: Settings,
         trigger_keyword: String,
     ) -> PluginResult<QueryResponse> {
-        let icon = WoxImage::relative_path("images/app.png");
+        let icon = WoxImage::relative_path("images/app.svg");
         self.state.lock().unwrap().home_trigger_keyword = trigger_keyword.clone();
         let data = build_home_json(ctx, api, &self.state, &trigger_keyword);
 
@@ -1201,7 +1201,7 @@ impl DeepLPlugin {
         settings: Settings,
         query: Query,
     ) -> PluginResult<QueryResponse> {
-        let icon = WoxImage::relative_path("images/app.png");
+        let icon = WoxImage::relative_path("images/app.svg");
         let (inline_target, body_text) = parse_inline_target(&query.search);
         let refinement_target = query
             .refinements
@@ -1404,7 +1404,7 @@ impl WoxPlugin for DeepLPlugin {
 
     fn query(&mut self, ctx: &Context, api: &WoxApi, query: Query) -> PluginResult<QueryResponse> {
         let settings = load_settings(ctx, api);
-        let icon = WoxImage::relative_path("images/app.png");
+        let icon = WoxImage::relative_path("images/app.svg");
         if settings.auth_key.is_empty() {
             let result = QueryResult::new(t(ctx, api, "msg_api_key_not_set", &[]))
                 .with_icon(icon)
